@@ -1,0 +1,28 @@
+# Flox environment manifest for rbac-manager development
+# Activate with: flox activate
+# See: https://flox.dev/docs/
+
+version = 1
+
+[install]
+go.pkg-path = "go"
+go.pkg-group = "lang"
+
+golangci-lint.pkg-path = "golangci-lint"
+
+kubectl.pkg-path = "kubectl"
+
+kind.pkg-path = "kind"
+
+goreleaser.pkg-path = "goreleaser"
+
+yq-go.pkg-path = "yq-go"
+
+[hook]
+on-activate = """
+  echo "rbac-manager development environment activated"
+  echo "Go $(go version | awk '{print $3}') | kubectl $(kubectl version --client -o json 2>/dev/null | yq '.clientVersion.gitVersion')"
+"""
+
+[options]
+systems = ["aarch64-darwin", "aarch64-linux", "x86_64-darwin", "x86_64-linux"]

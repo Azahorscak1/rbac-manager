@@ -18,11 +18,30 @@ rbac-manager is a relatively simple cobra cli tool that looks up information abo
 We label issues with the ["good first issue" tag](https://github.com/FairwindsOps/rbac-manager/labels/good%20first%20issue) if we believe they'll be a good starting point for new contributors. If you're interested in working on an issue, please start a conversation on that issue, and we can help answer any questions as they come up.
 
 ## Setting Up Your Development Environment
-### Prerequisites
+
+### Option A: Using Flox (Recommended)
+
+[Flox](https://flox.dev) provides a reproducible development environment with all required tools pre-configured.
+
+1. [Install Flox](https://flox.dev/get) if you haven't already
+2. Clone the repository and activate the environment:
+   ```sh
+   git clone https://github.com/fairwindsops/rbac-manager.git
+   cd rbac-manager
+   flox activate
+   ```
+3. All dependencies (Go, golangci-lint, kubectl, kind, goreleaser, yq) are automatically available
+4. Run tests with `make test`
+
+The Flox environment is defined in `.flox/env/manifest.toml` and supports Linux and macOS on both x86_64 and aarch64 architectures.
+
+### Option B: Manual Setup
+
+#### Prerequisites
 * A properly configured Golang environment with Go 1.11 or higher
 * Access to a cluster via a properly configured KUBECONFIG
 
-### Installation
+#### Installation
 * Install the project with `go get github.com/fairwindsops/rbac-manager`
 * Change into the rbac-manager directory which is installed at `$GOPATH/src/github.com/fairwindsops/rbac-manager`
 * Run tests with `make test`
