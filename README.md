@@ -20,6 +20,17 @@ RBAC Manager is designed to simplify authorization in Kubernetes. This is an ope
 # Documentation
 Check out the [documentation at docs.fairwinds.com](https://rbac-manager.docs.fairwinds.com/)
 
+# Development
+
+This project includes a [Flox](https://flox.dev) environment for reproducible development. To get started:
+
+```sh
+flox activate
+make test
+```
+
+See the [contributing guide](https://rbac-manager.docs.fairwinds.com/contributing/guide/) for full setup instructions.
+
 <!-- Begin boilerplate -->
 ## Join the Fairwinds Open Source Community
 
